@@ -1,2 +1,2 @@
 # MSGM-data
-Data used for our submission:
+Data used for our ICLR submission
