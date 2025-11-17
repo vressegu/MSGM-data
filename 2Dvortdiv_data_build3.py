@@ -217,11 +217,19 @@ def load_piv_txt(path):
 
 boolplot = True
 
-folder = Path(" [write your path here] /newPIV2")
+# folder = Path(" [write your path here] /newPIV2")
+folder = Path(" [write your path here] /largerImage")
 folderData = Path("/Volumes/T7/2025-07-30-export-reynolds3900-7500-images") # more data
+
+if not os.path.exists(folder):
+           os.mkdir(folder)
+
 prefix = "Serie_"
 
-data = np.empty((32, 0))   # if not already
+# nx_f = 4
+nx_f = 64
+d = nx_f**2
+data = np.empty((2*d, 0))   # if not already
 
 for file in sorted(folderData.glob(prefix + "*.txt")):
     file_name = os.path.join(folderData, file)
@@ -252,16 +260,24 @@ for file in sorted(folderData.glob(prefix + "*.txt")):
         plots_vort(Xc, Yc, vort)
         plots_div(Xc, Yc, div)
 
-    rows = (Xc[:, 0] >= -30/ mmm) & (Xc[:, 0] <= 10/ mmm)
-    cols = (Yc[ 0,:] >= -5/ mmm) & (Yc[0,:] <= 10/ mmm)
+    rows = (Xc[:, 0] >= -20/ mmm) & (Xc[:, 0] <= 20/ mmm)
+    cols = (Yc[ 0,:] >= -15/ mmm) & (Yc[0,:] <= 25/ mmm)
+    # rows = (Xc[:, 0] >= -30/ mmm) & (Xc[:, 0] <= 10/ mmm)
+    # cols = (Yc[ 0,:] >= -5/ mmm) & (Yc[0,:] <= 10/ mmm)
     Xc, Yc, vortc, divc = Xc[rows][:, cols], Yc[rows][:, cols], vort[rows][:, cols], div[rows][:, cols]
     
     if boolplot:
         plots_vort(Xc, Yc, vortc)
         plots_div(Xc, Yc, divc)
 
-    ix = range(100,120,5)
-    iy = range(10,30,5)
+    ix = np.linspace(0,Xc.shape[0]-1,nx_f,dtype=int)
+    iy = np.linspace(0,Xc.shape[1]-1,nx_f,dtype=int)
+    # ix = range(100,120,5)
+    # iy = range(10,30,5)
+    if boolplot:
+        print("ix:", list(ix))
+        print("iy:", list(iy))
+
     Xcc = Xc[np.ix_(ix, iy)]
     Ycc = Yc[np.ix_(ix, iy)]
     vortcc = vortc[np.ix_(ix, iy)]
